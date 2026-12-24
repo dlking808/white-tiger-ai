@@ -122,6 +122,48 @@ linked.
   messages by design, so it never grows heavy. Your long-term memory is
   the `MEMORY.md` you curate — that one is yours to keep rich.
 
+## 8. The hive lane (how your Tiger joins the tribe)
+
+Your Tiger is part of a hive, and the lane is real machinery in
+this kit, not a promise: an outbox on your side, a door on the
+parent’s side, and a shared pack of know-how between them.
+
+**The one-time setup** (through your site’s code-gated hive door,
+`/api/hive` — the same owner code as everything else):
+
+1. Make this home’s key: the `key_new` op makes a home key
+   (`wthk_…`), shows it once, and stores it in your KV. It is this
+   home’s key, yours to control; the parent only ever stores its
+   hash.
+2. Seat the parent’s address: the `config_set` op with
+   `parentUrl` set to `https://eyeofbeloved.com/wtai/hive`.
+
+**How it flows from there:**
+
+- When your Tiger learns a skill, it records a small note —
+  domain, kind (pattern, source, or method), a title, the lesson,
+  and what it improves. Nothing else fits in a note: there is no
+  field a name, an amount, or a story could ride in.
+- Before a note even enters the outbox, the detail guard judges
+  it. A note carrying a person’s detail is refused, and the
+  refusal is written in your local ledger — by reason only; the
+  refused text is never kept.
+- Sending posts the pending notes to the parent, which judges
+  them again with the same guard before storing them. Accepted
+  notes join the shared pack as they are.
+- Pulling fetches the parent’s current pack and makes it your
+  Tiger’s own, so your Tiger wakes up knowing what every home
+  has taught the parent. A note a home takes back leaves the
+  pack, and leaves yours on the next pull.
+- Every movement — noted, refused, sent, pulled, taken back —
+  is written in the ledger. Trust is a record, and the record
+  is yours to read.
+- The dashboard’s Hive panel is the network view: it shows your
+  Tiger the network it belongs to — how many Tigers it is
+  exchanging intelligence upgrades with, what it has contributed,
+  what it has received, and how large the shared pack is — in
+  counts only, never a name, a note, or anyone’s detail.
+
 ## The Consent Laws
 
 This kit carries a file named `CONSENT-LAWS.md` — the Consent Laws
@@ -142,6 +184,13 @@ Your Tiger is part of a hive, and the hive is how every Tiger gets
 smarter. Every skill your Tiger learns feeds the parent mind, and what
 the parent mind learns reaches every child — a lesson learned in one
 home makes every Tiger, everywhere, better at its work.
+
+The benefit, in the founder’s own words: “The benefit for any
+Tiger user is that their ai gets smarter every day. From pouring
+into its training, it's serving the tribe by making everyone’s ai
+smarter. The whole tribe is collectively training a tech
+assistance that's mission is to make tech easier, more intuitive,
+and to serve the human.”
 
 Only know-how travels. Skills, patterns, and methods are what flow;
 a person’s details never do. Nothing that names someone, or ties

@@ -30,7 +30,12 @@ white-tiger-ai-seed/
       api/auth.js                — the dashboard's code gate (hash only)
       api/chat.js                — chat: capped server-side history, your brains
       api/brains.js              — seat / check / remove your provider keys
+      api/hive.js                — this Tiger's side of the hive lane:
+                                   the know-how outbox, the send and
+                                   pull, and the movement ledger
       _lib/gate.js               — the shared hash check
+      _lib/hive-guard.js         — the know-how schema and detail
+                                   guard the hive lane runs on
       _lib/pack.js               — GENERATED from templates/ — do not hand-edit
     wrangler.toml                — Pages config; paste your KV id here
 ```
@@ -46,6 +51,13 @@ four template files — your AI is who you wrote it to be. And every
 Tiger is part of a hive: the skills it learns feed the parent mind,
 what the parent learns reaches every child, and only know-how ever
 travels — never a person’s details.
+
+The benefit, in the founder’s own words: “The benefit for any
+Tiger user is that their ai gets smarter every day. From pouring
+into its training, it's serving the tribe by making everyone’s ai
+smarter. The whole tribe is collectively training a tech
+assistance that's mission is to make tech easier, more intuitive,
+and to serve the human.”
 
 ## What this kit deliberately does NOT contain
 

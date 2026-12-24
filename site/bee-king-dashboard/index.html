@@ -98,6 +98,9 @@
     border: 1px solid rgba(242,217,140,.65); background: linear-gradient(180deg, #2b2410, #191204); color: #f6e7bd; }
   .brain button.plain { background: transparent; border-color: rgba(242,217,140,.3); }
 
+  .hiverow { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #b7ab8d; margin-top: 8px; }
+  .hiverow b { color: #f6e7bd; font-weight: normal; text-align: right; }
+
   .foot { margin-top: auto; padding-top: 26px; text-align: center; }
   .foot .dom { display: block; font-size: 14px; color: #b7ab8d; letter-spacing: .14em; margin-top: 4px; }
 </style>
@@ -131,6 +134,7 @@
     <button class="tile" type="button" data-go="s-mysite"><span class="t">My Site</span><span class="d">The doors of your own website.</span></button>
     <button class="tile" type="button" data-go="s-settings"><span class="t">Settings</span><span class="d">Your code on this device, and your pack of starter files.</span></button>
     <button class="tile" type="button" data-go="s-health"><span class="t">Health</span><span class="d">How your dashboard and chat are running.</span></button>
+    <button class="tile" type="button" data-go="s-hive" id="hiveTile"><span class="t">The Hive</span><span class="d">The network your Tiger belongs to — its size, in counts only.</span></button>
   </div>
 </section>
 
@@ -188,9 +192,22 @@
   </div>
 </section>
 
+<!-- HIVE -->
+<section class="screen" id="s-hive">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>The Hive</h2>
+  <p class="plain">Your Tiger is one of a tribe. What it learns makes every Tiger smarter, and what the tribe learns comes home to yours. This panel shows the network in counts only — never details, never names.</p>
+  <div class="brain">
+    <div class="bt" id="hiveLine">Looking at the hive…</div>
+    <div id="hiveRows"></div>
+  </div>
+  <p class="small">Know-how travels; details never do. That is the design, and the Consent Laws in your kit carry it as law.</p>
+</section>
+
 <script>
   var AUTH_URL = "/api/auth";
   var BRAINS_URL = "/api/brains";
+  var HIVE_URL = "/api/hive";
   var KEY = "wt_seed_code";
   var state = { name: "", health: null, stack: [] };
   var PROVIDERS = [
@@ -229,6 +246,44 @@
   }
 
   function brainsStatus() { return postJson(BRAINS_URL, { code: getCode(), op: "status" }); }
+
+  /* HIVE-VIEW-BEGIN */
+  function hiveView(d) {
+    if (!d || !d.ok) return { line: "The hive door didn't answer.", rows: [] };
+    var rows = [];
+    if (d.connected && d.network) {
+      rows.push(["Shared know-how pack", d.network.packNotes + (d.network.packNotes === 1 ? " note" : " notes")]);
+    }
+    if (d.own) {
+      rows.push(["You've contributed", d.own.contributed + (d.own.contributed === 1 ? " note" : " notes")]);
+      rows.push(["Upgrades received", String(d.own.received)]);
+    }
+    rows.push(["Connection", d.connected ? "Connected" : (d.state === "unreachable" ? "Set — the parent didn't answer" : "Not connected yet")]);
+    return { line: d.line || "", rows: rows };
+  }
+  /* HIVE-VIEW-END */
+
+  function renderHive(d) {
+    var v = hiveView(d);
+    document.getElementById("hiveLine").textContent = v.line;
+    var box = document.getElementById("hiveRows");
+    box.innerHTML = "";
+    v.rows.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "hiverow";
+      var a = document.createElement("span"); a.textContent = r[0];
+      var b = document.createElement("b"); b.textContent = r[1];
+      row.appendChild(a); row.appendChild(b); box.appendChild(row);
+    });
+  }
+
+  function refreshHive() {
+    postJson(HIVE_URL, { code: getCode(), op: "network" }).then(function (res) {
+      if (res.ok && res.j.ok) renderHive(res.j);
+      else renderHive(null);
+    }).catch(function () { renderHive(null); });
+  }
+
+  document.getElementById("hiveTile").addEventListener("click", refreshHive);
 
   function renderBrains(brains) {
     var list = document.getElementById("brainList");
@@ -290,6 +345,7 @@
           : "No brain is linked yet — the chat waits for its first key, on the Brains screen.";
       }
     }).catch(function () {});
+    refreshHive();
   }
 
   function applyAuth(data) {
