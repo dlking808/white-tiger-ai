@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Tiger AI — Chat</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: #020208; color: #f2ead8;
+    font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.5;
+    display: flex; flex-direction: column; max-width: 640px; margin: 0 auto;
+    height: 100dvh; padding: 12px 14px; }
+  .toprow { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .topbtn { background: rgba(20,20,34,.85); color: #f2d98c;
+    border: 1px solid rgba(242,217,140,.45); border-radius: 999px;
+    font: inherit; font-size: 15px; padding: 9px 18px; cursor: pointer; text-decoration: none; }
+  h1 { font-size: 20px; font-weight: normal; color: #f6e7bd; }
+  #gateBox { margin: auto; width: min(100%, 320px); text-align: center; }
+  #gateBox input { font: inherit; font-size: 20px; text-align: center; letter-spacing: .3em;
+    width: 100%; padding: 13px 10px; border-radius: 12px; margin: 12px 0;
+    border: 1px solid rgba(242,217,140,.5); background: rgba(12,12,24,.92); color: #fff; }
+  .bigbtn { font: inherit; font-size: 17px; cursor: pointer; width: 100%;
+    padding: 13px 18px; border-radius: 12px;
+    border: 1px solid rgba(242,217,140,.65);
+    background: linear-gradient(180deg, #2b2410, #191204); color: #f6e7bd; }
+  .err { color: #ff9d8a; font-size: 15px; min-height: 22px; }
+  #chatBox { display: none; flex-direction: column; flex: 1; min-height: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 8px 2px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.user { align-self: flex-end; background: #2b2410; border: 1px solid rgba(242,217,140,.4); }
+  .msg.assistant { align-self: flex-start; background: rgba(20,20,34,.9); border: 1px solid rgba(242,217,140,.22); }
+  .msg .who { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #b7ab8d; margin-bottom: 3px; }
+  form.send { display: flex; gap: 8px; padding-top: 10px; }
+  form.send textarea { flex: 1; font: inherit; font-size: 16px; resize: none;
+    padding: 11px 12px; border-radius: 12px; height: 52px;
+    border: 1px solid rgba(242,217,140,.4); background: rgba(12,12,24,.92); color: #fff; }
+  form.send button { font: inherit; font-size: 16px; cursor: pointer; padding: 0 20px;
+    border-radius: 12px; border: 1px solid rgba(242,217,140,.65);
+    background: linear-gradient(180deg, #2b2410, #191204); color: #f6e7bd; }
+  .hint { font-size: 13px; color: #8d8266; text-align: center; padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="toprow">
+  <a class="topbtn" href="/">&#8592; Home</a>
+  <h1>Chat</h1>
+  <a class="topbtn" href="/bee-king-dashboard/">Dashboard</a>
+</div>
+
+<div id="gateBox">
+  <p>Your code opens your chat.</p>
+  <form id="gateForm">
+    <input id="codeInput" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Your code">
+    <div class="err" id="gateErr" role="alert"></div>
+    <button class="bigbtn" type="submit">Open my chat</button>
+  </form>
+</div>
+
+<div id="chatBox">
+  <div id="log" aria-live="polite"></div>
+  <form class="send" id="sendForm">
+    <textarea id="msgInput" placeholder="Say something…" aria-label="Your message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="hint">History is kept on the server, capped at the last 40 messages — light by design.</p>
+</div>
+
+<script>
+  var KEY = "wt_seed_code";
+  function getCode() { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+  function setCode(c) { try { sessionStorage.setItem(KEY, c); } catch (e) {} }
+
+  function api(body) {
+    return fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+
+  var log = document.getElementById("log");
+  function draw(messages) {
+    log.innerHTML = "";
+    (messages || []).forEach(function (m) {
+      var d = document.createElement("div");
+      d.className = "msg " + (m.role === "user" ? "user" : "assistant");
+      var w = document.createElement("span"); w.className = "who";
+      w.textContent = m.role === "user" ? "You" : "Your AI";
+      d.appendChild(w);
+      d.appendChild(document.createTextNode(m.text || ""));
+      log.appendChild(d);
+    });
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function openChat() {
+    document.getElementById("gateBox").style.display = "none";
+    var box = document.getElementById("chatBox");
+    box.style.display = "flex";
+    api({ code: getCode(), op: "history" }).then(function (res) {
+      if (res.ok && res.j.ok) draw(res.j.messages);
+    });
+  }
+
+  document.getElementById("gateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = document.getElementById("codeInput").value.trim();
+    var err = document.getElementById("gateErr");
+    err.textContent = "";
+    if (!code) { err.textContent = "The code box is still empty."; return; }
+    api({ code: code, op: "history" }).then(function (res) {
+      if (res.ok && res.j.ok) { setCode(code); openChat(); }
+      else err.textContent = "That code did not open the chat. Check it and try again.";
+    }).catch(function () { err.textContent = "The chat did not answer. Check your connection and try again."; });
+  });
+
+  document.getElementById("sendForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var input = document.getElementById("msgInput");
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    var cur = Array.prototype.map.call(log.querySelectorAll(".msg"), function (el) {
+      return { role: el.classList.contains("user") ? "user" : "assistant",
+               text: el.textContent.replace(/^(You|Your AI)/, "") };
+    });
+    cur.push({ role: "user", text: text });
+    draw(cur);
+    api({ code: getCode(), message: text }).then(function (res) {
+      if (res.ok && res.j.ok) { draw(res.j.messages); return; }
+      var msg = "Something went wrong.";
+      if (res.j && res.j.error === "no_brain_seated") msg = res.j.detail || "No brain is seated yet.";
+      else if (res.j && res.j.detail) msg = "The brain did not answer (" + res.j.detail + ").";
+      cur.push({ role: "assistant", text: msg });
+      draw(cur);
+    }).catch(function () {
+      cur.push({ role: "assistant", text: "The chat did not answer. Check your connection and try again." });
+      draw(cur);
+    });
+  });
+
+  if (getCode()) openChat();
+</script>
+</body>
+</html>

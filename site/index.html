@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Tiger AI — Home</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #020208; color: #f2ead8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px; line-height: 1.55;
+    min-height: 100dvh; display: flex; flex-direction: column;
+    align-items: center; padding: 28px 18px 40px;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 22px 34px, rgba(255,255,255,.85) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 210px 160px, rgba(255,246,214,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 300px 40px, rgba(255,255,255,.6) 50%, transparent 51%);
+    background-size: 380px 300px; background-repeat: repeat;
+    animation: drift 90s linear infinite; }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 0 -300px; } }
+  @media (prefers-reduced-motion: reduce) { .stars, .portal { animation: none !important; } }
+  main { position: relative; z-index: 1; max-width: 520px; width: 100%; text-align: center; }
+  .portal { width: min(64vw, 260px); aspect-ratio: 1/1; margin: 10px auto 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #0a0a18 0%, #020208 68%);
+    border: 1px solid rgba(242,217,140,.35);
+    display: flex; align-items: center; justify-content: center;
+    animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+  .portal img { width: 78%; height: 78%; object-fit: contain; border-radius: 10px; }
+  h1 { font-size: 28px; font-weight: normal; color: #f6e7bd; margin-top: 10px; }
+  p { color: #cfc4a6; margin: 10px auto; max-width: 44ch; }
+  .doors { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; text-align: left; }
+  a.door { display: block; text-decoration: none; color: #f2ead8;
+    background: linear-gradient(160deg, rgba(26,24,44,.94), rgba(10,10,20,.94));
+    border: 1px solid rgba(242,217,140,.28); border-radius: 16px; padding: 15px 16px; }
+  a.door .t { display: block; font-size: 18px; color: #f6e7bd; }
+  a.door .d { display: block; font-size: 14px; color: #b7ab8d; margin-top: 3px; }
+  .foot { margin-top: 30px; font-size: 13px; color: #8d8266; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="portal"><img src="/images/bee-king-card-v24.webp" alt="The Bee King card"></div>
+  <!-- OWNER: put your own name here, or leave the friendly line as it is. -->
+  <h1>White Tiger AI</h1>
+  <p>Welcome home. This little site belongs to its owner — one person, one AI, one dashboard. Everything here runs on the owner's own account, with the owner's own keys.</p>
+  <div class="doors">
+    <a class="door" href="/bee-king-dashboard/"><span class="t">My Bee King Dashboard</span><span class="d">Your code opens your dashboard: your chat, your brains, your settings.</span></a>
+    <a class="door" href="/chat.html"><span class="t">Chat</span><span class="d">Talk with your AI. The conversation stays light — its history is kept on the server, capped small.</span></a>
+  </div>
+  <p class="foot">A White Tiger AI seed site — planted by its owner, grown by its owner.</p>
+</main>
+</body>
+</html>

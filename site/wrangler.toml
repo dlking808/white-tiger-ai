@@ -1,0 +1,17 @@
+# White Tiger AI Seed — Cloudflare Pages config.
+#
+# Setup (full guide in ../SETUP.md):
+# 1. Create a KV namespace named SEED_STORE in your Cloudflare account.
+# 2. Paste its id below, replacing PASTE_YOUR_KV_ID_HERE.
+# 3. In the Pages project settings, add these environment variables:
+#      SEED_OWNER_CODE_SHA256  = the SHA-256 hash of YOUR chosen code
+#      SEED_OWNER_NAME         = your name (used for the greeting)
+#    Never put a raw code or any API key in this file.
+
+name = "white-tiger-ai-seed"
+pages_build_output_dir = "."
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "SEED_STORE"
+id = "PASTE_YOUR_KV_ID_HERE"

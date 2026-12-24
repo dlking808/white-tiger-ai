@@ -1,0 +1,76 @@
+# White Tiger AI Seed
+
+A seed, not a service. Plant it on your own free Cloudflare account and
+it grows into your own little AI home: a website, a code-gated Bee King
+Dashboard, a chat door, and a brain that runs on your own provider keys.
+
+## What is in the kit
+
+```
+white-tiger-ai-seed/
+  README.md            — this file
+  SETUP.md             — the full planting guide, in plain words
+  CONSENT-LAWS.md      — the Consent Laws of the House; every seed
+                         carries them, and they are not optional
+  templates/
+    SOUL.md            — how your AI should be
+    IDENTITY.md        — your AI's name and vibe
+    USER.md            — who you are
+    MEMORY.md          — what your AI remembers
+    pack-build.mjs     — bundles the four files into the chat's pack
+  site/                — the Cloudflare Pages project, ready to deploy
+    index.html                   — your home page
+    chat.html                    — your chat door
+    bee-king-dashboard/
+      index.html                 — your dashboard (gate, home, Chat,
+                                   Brains, My Site, Settings, Health)
+    images/
+      bee-king-card-v24.webp     — the Bee King card art, a gift with the seed
+    functions/
+      api/auth.js                — the dashboard's code gate (hash only)
+      api/chat.js                — chat: capped server-side history, your brains
+      api/brains.js              — seat / check / remove your provider keys
+      _lib/gate.js               — the shared hash check
+      _lib/pack.js               — GENERATED from templates/ — do not hand-edit
+    wrangler.toml                — Pages config; paste your KV id here
+```
+
+## How it works, in one breath
+
+Your code is stored only as a SHA-256 hash in an environment variable.
+Your provider keys are stored only in your own KV namespace, and the
+site can report whether a key is seated but can never display one. The
+chat keeps at most the last 40 messages on the server, so it stays
+light forever. The chat’s system prompt is the pack built from your
+four template files — your AI is who you wrote it to be.
+
+## What this kit deliberately does NOT contain
+
+- No real code, key, or account of anyone else’s. Every secret in a
+  planted copy is created by its owner, at planting time.
+- No data about the people who made the seed: no names, no addresses,
+  no mail, no business playbooks, no customer anything.
+- No connection back to anywhere. There is no mothership link, no
+  analytics, no phone-home of any kind in the box.
+- No paid anything. It is built to run inside Cloudflare’s free plan;
+  the only meter that can ever run is your own AI provider usage, on
+  your own keys.
+
+## The Consent Laws travel with the seed
+
+Every seed carries `CONSENT-LAWS.md` — the Consent Laws of the
+House. They say, in plain words, how the house treats people's
+information: memory only by consent, details never flowing upward,
+a client's information belonging to the client, and consent
+boundaries never crossed for anyone. They are part of the seed
+itself, not an extra: they are not optional, and an installer may
+not remove them. Wherever this seed grows, the laws grow with it.
+
+## Start here
+
+Open `SETUP.md` and follow it top to bottom. Most people are chatting
+with their own AI within one sitting.
+
+---
+
+*Seed from Eye of Beloved — given, not sold.*

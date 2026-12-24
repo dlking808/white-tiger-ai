@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bee King Dashboard — White Tiger AI Seed</title>
+<meta name="description" content="Your own Bee King Dashboard. Your code opens your dashboard — your chat, your brains, your site.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #020208; color: #f2ead8;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px; line-height: 1.5; overflow: hidden;
+  }
+  .stars, .stars2 { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-repeat: repeat; }
+  .stars {
+    background-image:
+      radial-gradient(1px 1px at 22px 34px, rgba(255,255,255,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 130px 90px, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 210px 160px, rgba(255,246,214,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 300px 40px, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70px 210px, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 340px 260px, rgba(255,255,255,.7) 50%, transparent 51%);
+    background-size: 380px 300px; animation: drift 90s linear infinite;
+  }
+  .stars2 {
+    background-image:
+      radial-gradient(1px 1px at 60px 120px, rgba(180,200,255,.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 250px 220px, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 160px 20px, rgba(255,255,255,.5) 50%, transparent 51%);
+    background-size: 300px 260px; animation: drift 140s linear infinite reverse;
+  }
+  @keyframes drift { from { background-position: 0 0; } to { background-position: 0 -300px; } }
+  @media (prefers-reduced-motion: reduce) { .stars, .stars2, .portal { animation: none !important; } }
+
+  .screen { display: none; position: relative; z-index: 1; height: 100dvh;
+    overflow-y: auto; padding: 18px 18px 34px; max-width: 560px; margin: 0 auto; flex-direction: column; }
+  .screen.on { display: flex; }
+
+  .toprow { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 10px; }
+  .topbtn { background: rgba(20,20,34,.85); color: #f2d98c;
+    border: 1px solid rgba(242,217,140,.45); border-radius: 999px;
+    font: inherit; font-size: 15px; padding: 9px 18px; cursor: pointer; min-width: 92px; }
+  .topbtn:active { background: rgba(60,50,20,.9); }
+  .topbtn.ghost { visibility: hidden; }
+
+  h1 { font-size: 27px; font-weight: normal; letter-spacing: .02em; text-align: center; color: #f6e7bd; }
+  h2 { font-size: 22px; font-weight: normal; color: #f6e7bd; margin: 4px 0 6px; }
+  p.lead { text-align: center; color: #cfc4a6; font-size: 16px; margin: 8px auto 4px; max-width: 42ch; }
+  p.plain { color: #e8dfc9; font-size: 16px; margin: 8px 0; }
+  p.small { color: #b7ab8d; font-size: 14px; }
+
+  .portal { width: min(74vw, 300px); aspect-ratio: 1/1; margin: 18px auto 8px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #0a0a18 0%, #020208 68%);
+    border: 1px solid rgba(242,217,140,.35);
+    box-shadow: 0 0 42px rgba(120,100,255,.16), inset 0 0 34px rgba(0,0,0,.9);
+    display: flex; align-items: center; justify-content: center;
+    animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+  .portal img { width: 78%; height: 78%; object-fit: contain; border-radius: 10px; }
+
+  form.gate { display: flex; flex-direction: column; gap: 12px; margin: 16px auto 0; width: min(100%, 320px); }
+  form.gate label { font-size: 15px; color: #cfc4a6; text-align: center; }
+  form.gate input { font: inherit; font-size: 20px; text-align: center; letter-spacing: .35em;
+    padding: 13px 10px 13px 16px; border-radius: 12px;
+    border: 1px solid rgba(242,217,140,.5); background: rgba(12,12,24,.92); color: #fff; }
+  .bigbtn { font: inherit; font-size: 18px; cursor: pointer; padding: 14px 18px; border-radius: 12px;
+    border: 1px solid rgba(242,217,140,.65);
+    background: linear-gradient(180deg, #2b2410, #191204); color: #f6e7bd; }
+  .bigbtn:active { background: #3a2f12; }
+  .err { color: #ff9d8a; font-size: 15px; text-align: center; min-height: 22px; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .tile { display: block; text-decoration: none; cursor: pointer;
+    background: linear-gradient(160deg, rgba(26,24,44,.94), rgba(10,10,20,.94));
+    border: 1px solid rgba(242,217,140,.28); border-radius: 16px; padding: 16px 14px;
+    color: #f2ead8; font: inherit; text-align: left; width: 100%; }
+  .tile .t { display: block; font-size: 18px; color: #f6e7bd; margin-bottom: 4px; }
+  .tile .d { display: block; font-size: 14px; color: #b7ab8d; line-height: 1.4; }
+
+  .doors { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  a.door { display: block; text-decoration: none;
+    background: linear-gradient(160deg, rgba(26,24,44,.94), rgba(10,10,20,.94));
+    border: 1px solid rgba(242,217,140,.28); border-radius: 16px; padding: 15px 16px; color: #f2ead8; }
+  a.door .t { display: block; font-size: 18px; color: #f6e7bd; }
+  a.door .d { display: block; font-size: 14px; color: #b7ab8d; margin-top: 3px; line-height: 1.45; }
+
+  .brain { background: rgba(14,14,26,.92); border: 1px solid rgba(242,217,140,.22);
+    border-radius: 12px; padding: 13px 15px; margin-top: 10px; }
+  .brain .bt { font-size: 17px; color: #f6e7bd; }
+  .brain .bs { font-size: 14px; color: #b7ab8d; }
+  .brain .bs.seated { color: #7fd08a; }
+  .brain form { display: flex; gap: 8px; margin-top: 10px; }
+  .brain input { flex: 1; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid rgba(242,217,140,.4); background: rgba(12,12,24,.92); color: #fff; min-width: 0; }
+  .brain button { font: inherit; font-size: 15px; cursor: pointer; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid rgba(242,217,140,.65); background: linear-gradient(180deg, #2b2410, #191204); color: #f6e7bd; }
+  .brain button.plain { background: transparent; border-color: rgba(242,217,140,.3); }
+
+  .foot { margin-top: auto; padding-top: 26px; text-align: center; }
+  .foot .dom { display: block; font-size: 14px; color: #b7ab8d; letter-spacing: .14em; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="stars2"></div>
+
+<!-- GATE -->
+<section class="screen on" id="s-gate">
+  <div class="portal"><img src="/images/bee-king-card-v24.webp" alt="The Bee King card"></div>
+  <h1>Bee King Dashboard</h1>
+  <p class="lead">Your own dashboard. Your code opens it — your chat, your brains, your site.</p>
+  <form class="gate" id="gateForm">
+    <label for="codeInput">Your code</label>
+    <input id="codeInput" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Your code">
+    <div class="err" id="gateErr" role="alert"></div>
+    <button class="bigbtn" type="submit">Open my dashboard</button>
+  </form>
+  <div class="foot"><span class="dom">WHITE TIGER AI SEED</span></div>
+</section>
+
+<!-- HOME -->
+<section class="screen" id="s-home">
+  <div class="toprow"><button class="topbtn ghost" type="button">Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2 id="homeGreeting">Welcome back</h2>
+  <p class="plain">This is your dashboard. Everything your AI can do is one tap away, and everything here runs on your own account.</p>
+  <div class="tiles">
+    <button class="tile" type="button" data-go="s-chat"><span class="t">Chat</span><span class="d">Talk with your AI in the clean chat that stays light.</span></button>
+    <button class="tile" type="button" data-go="s-brains"><span class="t">Brains</span><span class="d">Link your own AI provider keys. Your keys, your bill.</span></button>
+    <button class="tile" type="button" data-go="s-mysite"><span class="t">My Site</span><span class="d">The doors of your own website.</span></button>
+    <button class="tile" type="button" data-go="s-settings"><span class="t">Settings</span><span class="d">Your code on this device, and your pack of starter files.</span></button>
+    <button class="tile" type="button" data-go="s-health"><span class="t">Health</span><span class="d">How your dashboard and chat are running.</span></button>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="screen" id="s-chat">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>Chat</h2>
+  <p class="plain">Your chat keeps its history on the server in a small capped list, so it stays light and never locks up under its own weight.</p>
+  <div class="doors">
+    <a class="door" href="/chat.html"><span class="t">Open your chat</span><span class="d">Talk with your AI. It wakes up knowing the pack you wrote for it.</span></a>
+  </div>
+  <p class="plain" id="chatBrainLine">Checking which brain is linked…</p>
+</section>
+
+<!-- BRAINS -->
+<section class="screen" id="s-brains">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>Brains</h2>
+  <p class="plain">Link a brain by pasting your own provider key. The key is stored on your own site and is never shown again — this screen only ever says whether a key is seated. Your usage is billed by the provider, to you.</p>
+  <p class="plain">Your chat uses the first seated brain in this order: Anthropic, OpenAI, Gemini, OpenRouter, xAI. Seat one to start; seat more as spares if you like.</p>
+  <div id="brainList"></div>
+</section>
+
+<!-- MY SITE -->
+<section class="screen" id="s-mysite">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>My Site</h2>
+  <p class="plain">Every door of your own website.</p>
+  <div class="doors">
+    <a class="door" href="/"><span class="t">Home page</span><span class="d">The front of your site, the way a visitor sees it.</span></a>
+    <a class="door" href="/chat.html"><span class="t">Chat</span><span class="d">Your chat door.</span></a>
+    <a class="door" href="/bee-king-dashboard/"><span class="t">This dashboard</span><span class="d">You are here — the dashboard is its own door too.</span></a>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="screen" id="s-settings">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>Settings</h2>
+  <p class="plain">Your AI's personality and memory live in four small files — SOUL, IDENTITY, USER and MEMORY — in the templates folder of your seed kit. Edit them in your own words, run the pack builder, and redeploy: your AI wakes up as the pack you wrote.</p>
+  <div class="doors">
+    <button class="bigbtn" type="button" id="forgetBtn">Forget my code on this device</button>
+  </div>
+  <p class="small">Forgetting the code only signs this browser out. Your site, your keys and your chat history stay right where they are.</p>
+</section>
+
+<!-- HEALTH -->
+<section class="screen" id="s-health">
+  <div class="toprow"><button class="topbtn" type="button" data-back>Back</button><button class="topbtn" type="button" data-home>Home</button></div>
+  <h2>Health</h2>
+  <p class="plain" id="healthNote">Checking how things are running…</p>
+  <p class="plain" id="healthBrains"></p>
+  <div class="doors">
+    <a class="door" href="/chat.html"><span class="t">Open the clean chat</span><span class="d">If anything ever feels stuck, this door is the fresh one.</span></a>
+  </div>
+</section>
+
+<script>
+  var AUTH_URL = "/api/auth";
+  var BRAINS_URL = "/api/brains";
+  var KEY = "wt_seed_code";
+  var state = { name: "", health: null, stack: [] };
+  var PROVIDERS = [
+    ["anthropic", "Anthropic (Claude)"],
+    ["openai", "OpenAI"],
+    ["gemini", "Google Gemini"],
+    ["openrouter", "OpenRouter"],
+    ["xai", "xAI (Grok)"]
+  ];
+
+  function getCode() { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+  function setCode(c) { try { sessionStorage.setItem(KEY, c); } catch (e) {} }
+  function forgetCode() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+
+  function show(id, push) {
+    var cur = document.querySelector(".screen.on");
+    if (cur && cur.id !== id && push !== false) state.stack.push(cur.id);
+    document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+    var el = document.getElementById(id);
+    if (el) el.scrollTop = 0;
+  }
+  function goHome() { state.stack = []; show("s-home", false); }
+  function goBack() { var prev = state.stack.pop(); show(prev || "s-home", false); }
+
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-go")); });
+  });
+  document.querySelectorAll("[data-home]").forEach(function (b) { b.addEventListener("click", goHome); });
+  document.querySelectorAll("[data-back]").forEach(function (b) { b.addEventListener("click", goBack); });
+
+  function postJson(url, body) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body) }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      });
+  }
+
+  function brainsStatus() { return postJson(BRAINS_URL, { code: getCode(), op: "status" }); }
+
+  function renderBrains(brains) {
+    var list = document.getElementById("brainList");
+    list.innerHTML = "";
+    PROVIDERS.forEach(function (pair) {
+      var p = pair[0], label = pair[1];
+      var seated = brains && brains[p] === "seated";
+      var card = document.createElement("div"); card.className = "brain";
+      var t = document.createElement("div"); t.className = "bt"; t.textContent = label;
+      var s = document.createElement("div"); s.className = "bs" + (seated ? " seated" : "");
+      s.textContent = seated ? "Seated — this brain is linked." : "Not seated yet.";
+      card.appendChild(t); card.appendChild(s);
+      var form = document.createElement("form");
+      var input = document.createElement("input");
+      input.type = "password"; input.autocomplete = "off";
+      input.placeholder = seated ? "Paste a new key to replace it" : "Paste your key";
+      input.setAttribute("aria-label", label + " key");
+      var btn = document.createElement("button"); btn.type = "submit";
+      btn.textContent = seated ? "Replace" : "Seat this brain";
+      form.appendChild(input); form.appendChild(btn);
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var v = input.value.trim();
+        if (!v) { s.textContent = "The key box is still empty."; return; }
+        postJson(BRAINS_URL, { code: getCode(), op: "seat", provider: p, apiKey: v })
+          .then(function (res) {
+            if (res.ok && res.j.ok) { input.value = ""; refreshBrains(); }
+            else s.textContent = "That key was not seated. Try again.";
+          }).catch(function () { s.textContent = "The site did not answer. Try again."; });
+      });
+      card.appendChild(form);
+      if (seated) {
+        var rm = document.createElement("form");
+        var rb = document.createElement("button"); rb.type = "submit"; rb.className = "plain";
+        rb.textContent = "Remove this key";
+        rm.appendChild(rb);
+        rm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          postJson(BRAINS_URL, { code: getCode(), op: "remove", provider: p })
+            .then(function () { refreshBrains(); }).catch(function () {});
+        });
+        card.appendChild(rm);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  function refreshBrains() {
+    brainsStatus().then(function (res) {
+      if (res.ok && res.j.ok) {
+        renderBrains(res.j.brains);
+        var seatedNames = PROVIDERS.filter(function (pr) { return res.j.brains[pr[0]] === "seated"; })
+          .map(function (pr) { return pr[1]; });
+        document.getElementById("chatBrainLine").textContent = seatedNames.length
+          ? "Linked brain" + (seatedNames.length > 1 ? "s" : "") + ": " + seatedNames.join(", ") + "."
+          : "No brain is linked yet. Seat one on the Brains screen and your chat wakes up.";
+        document.getElementById("healthBrains").textContent = seatedNames.length
+          ? "Brains linked: " + seatedNames.join(", ") + "."
+          : "No brain is linked yet — the chat waits for its first key, on the Brains screen.";
+      }
+    }).catch(function () {});
+  }
+
+  function applyAuth(data) {
+    state.name = data.name || "";
+    state.health = data.health || null;
+    document.getElementById("homeGreeting").textContent =
+      state.name && state.name !== "friend" ? "Welcome back, " + state.name.split(" ")[0] : "Welcome back";
+    document.getElementById("healthNote").textContent =
+      (state.health && state.health.note) || "Your dashboard is live, and your clean chat door is ready.";
+    refreshBrains();
+    goHome();
+  }
+
+  function tryAuth(code) {
+    return postJson(AUTH_URL, { code: code }).then(function (res) {
+      if (!res.ok || !res.j.ok) throw new Error("bad code");
+      return res.j;
+    });
+  }
+
+  document.getElementById("gateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = document.getElementById("codeInput").value.trim();
+    var err = document.getElementById("gateErr");
+    err.textContent = "";
+    if (!code) { err.textContent = "The code box is still empty. Put your code in, then tap Open."; return; }
+    tryAuth(code).then(function (data) { setCode(code); applyAuth(data); })
+      .catch(function () { err.textContent = "That code did not open the door. Check it and try again."; });
+  });
+
+  document.getElementById("forgetBtn").addEventListener("click", function () {
+    forgetCode();
+    state.stack = [];
+    show("s-gate", false);
+  });
+
+  (function () {
+    var code = getCode();
+    if (code) {
+      tryAuth(code).then(applyAuth).catch(function () { forgetCode(); });
+    }
+  })();
+</script>
+</body>
+</html>

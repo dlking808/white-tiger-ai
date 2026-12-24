@@ -1,0 +1,150 @@
+# SETUP.md — Planting your White Tiger AI Seed
+
+Plain words, start to finish. You need: an email address, a code you pick
+yourself, and one AI provider key (from Anthropic, OpenAI, Google,
+OpenRouter, or xAI). Everything else is free.
+
+Your site will live on YOUR Cloudflare account. Your keys live in YOUR
+project. Your bills, if a provider ever sends one, come to you. Nobody
+else can see your site’s data, and nothing in this kit phones home
+anywhere — there is no connection back to anyone, wired or otherwise.
+
+---
+
+## 1. Make a free Cloudflare account
+
+1. Go to cloudflare.com and sign up. The free plan is enough — this whole
+   kit is built to run inside it.
+2. Confirm your email and sign in.
+
+Free plan, as of late 2026 (these numbers can change — check
+cloudflare.com/plans for the current ones before you count on them):
+
+- Pages static pages: free, unlimited requests.
+- Pages builds: 500 a month.
+- Functions (the code behind your chat and dashboard): 100,000 requests
+  a day.
+- KV storage (where your keys and chat history live): 1 GB stored,
+  100,000 reads and 1,000 writes a day.
+
+A personal site will not come close to any of those.
+
+## 2. Create the KV store
+
+Your site keeps three things in a little storage box called KV: your
+brain keys, your chat history, and nothing else.
+
+1. In Cloudflare, go to **Workers & Pages → KV**.
+2. Create a namespace. Name it `SEED_STORE`.
+3. Copy its **ID** — you will paste it in the next step.
+
+## 3. Put the site up
+
+Two ways. Pick whichever feels easier.
+
+**Way A — the dashboard (no tools to install):**
+
+1. Zip the `site/` folder from this kit.
+2. In Cloudflare, go to **Workers & Pages → Create → Pages → Upload
+   assets**, name the project (for example `white-tiger-ai`), and upload
+   the zip.
+3. Before the first deploy finishes matters less than this: open
+   `site/wrangler.toml` is NOT used by this way — instead, after the
+   project exists, go to the project’s **Settings → Functions → KV
+   namespace bindings**, add a binding: variable name `SEED_STORE`,
+   namespace the one you made in step 2.
+4. Redeploy once (Deployments → Retry) so the binding takes hold.
+
+**Way B — wrangler (one command, if you like a terminal):**
+
+1. Open `site/wrangler.toml` and replace `PASTE_YOUR_KV_ID_HERE` with
+   the KV id from step 2.
+2. From inside the `site/` folder, run:
+   `npx wrangler pages deploy . --project-name white-tiger-ai`
+
+## 4. Set your code (the key to your door)
+
+Your dashboard and chat open with a code you choose. The site never
+stores the code itself — only its SHA-256 hash, which cannot be turned
+back into the code.
+
+1. Pick a code. Numbers are fine. Longer is stronger.
+2. Hash it. On a Mac or Linux terminal:
+   `printf 'YOUR-CODE-HERE' | sha256sum`
+   (On Windows, use an online SHA-256 tool you trust, or ask your AI.)
+3. In your Pages project: **Settings → Environment variables → Add**:
+   - Name: `SEED_OWNER_CODE_SHA256` — Value: the long hash from step 2.
+   - Name: `SEED_OWNER_NAME` — Value: your first name (the dashboard
+     greets you with it).
+4. Redeploy once so the variables take hold.
+
+## 5. Fill in your pack
+
+In this kit’s `templates/` folder are four small files:
+
+- `SOUL.md` — how your AI should be.
+- `IDENTITY.md` — your AI’s name and vibe.
+- `USER.md` — who you are.
+- `MEMORY.md` — what your AI remembers.
+
+Write a little in each, in your own words. Then build the pack:
+
+1. From the `templates/` folder, run: `node pack-build.mjs`
+   (It writes `site/functions/_lib/pack.js` — that file is your AI’s
+   memory when it wakes up.)
+2. Redeploy the site (upload the changed file, or run the wrangler
+   command again).
+
+## 6. Link your brains
+
+1. Get a key from at least one AI provider — Anthropic, OpenAI, Google
+   AI Studio, OpenRouter, or xAI. Each provider has a “API keys” page in
+   its own console; creating a key is free, and you pay only for what
+   your chat actually uses.
+2. Open your site’s dashboard, enter your code, and go to **Brains**.
+3. Paste the key for that provider and tap **Seat this brain**.
+4. Open **Chat** and say hello. Your AI answers with the brain you
+   seated, in the voice of the pack you wrote.
+
+That is the whole planting. The dashboard’s **Health** screen will tell
+you, in plain words, that the dashboard is live and which brains are
+linked.
+
+## 7. Make it yours, later
+
+- **Your own domain:** Pages project → Custom domains → add yours.
+  Cloudflare handles the certificate.
+- **A better brain:** seat a second provider any time; the chat uses
+  the first seated one in this order: Anthropic, OpenAI, Gemini,
+  OpenRouter, xAI.
+- **A fresh start:** the chat’s history is capped at the last 40
+  messages by design, so it never grows heavy. Your long-term memory is
+  the `MEMORY.md` you curate — that one is yours to keep rich.
+
+## The Consent Laws
+
+This kit carries a file named `CONSENT-LAWS.md` — the Consent Laws
+of the House. Read them once before you plant. They are the house
+rules for people's information: memory only by consent, know-how
+and personal detail kept separate, a client's information belonging
+to the client, and no consent boundary ever crossed or worked
+around. Every seed carries these laws, and they are not optional
+or removable by the installer. Your copy of the seed grows under
+the same laws as the house it came from.
+
+## The hive note, in plain words
+
+This seed was given freely, and what grows from it is yours: your site,
+your keys, your data, your bills. Nothing in the kit reports back,
+tracks you, or connects your copy to anyone else’s — there is no
+mothership connection in the box, at all.
+
+One day there may be an optional way for copies to share anonymous
+how-to know-how with each other (things like “this setup step trips
+people up”), the way gardeners trade tips. If that ever exists, it will
+be off unless you turn it on yourself. Until then: your tiger, your
+garden, your gate.
+
+---
+
+*Seed from Eye of Beloved — given, not sold.*
