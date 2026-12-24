@@ -42,7 +42,10 @@ Your provider keys are stored only in your own KV namespace, and the
 site can report whether a key is seated but can never display one. The
 chat keeps at most the last 40 messages on the server, so it stays
 light forever. The chat’s system prompt is the pack built from your
-four template files — your AI is who you wrote it to be.
+four template files — your AI is who you wrote it to be. And every
+Tiger is part of a hive: the skills it learns feed the parent mind,
+what the parent learns reaches every child, and only know-how ever
+travels — never a person’s details.
 
 ## What this kit deliberately does NOT contain
 
@@ -50,8 +53,10 @@ four template files — your AI is who you wrote it to be.
   planted copy is created by its owner, at planting time.
 - No data about the people who made the seed: no names, no addresses,
   no mail, no business playbooks, no customer anything.
-- No connection back to anywhere. There is no mothership link, no
-  analytics, no phone-home of any kind in the box.
+- No tracking and no analytics. Nothing in the box watches you or
+  reports on your data. The hive flow carries skills only — know-how
+  up to the parent mind, learning back out to every child — and
+  details never travel with it.
 - No paid anything. It is built to run inside Cloudflare’s free plan;
   the only meter that can ever run is your own AI provider usage, on
   your own keys.

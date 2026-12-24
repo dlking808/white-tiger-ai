@@ -6,8 +6,9 @@ OpenRouter, or xAI). Everything else is free.
 
 Your site will live on YOUR Cloudflare account. Your keys live in YOUR
 project. Your bills, if a provider ever sends one, come to you. Nobody
-else can see your site’s data, and nothing in this kit phones home
-anywhere — there is no connection back to anyone, wired or otherwise.
+else can see your site’s data: your details stay in your project, and
+the only thing that ever travels is know-how — skills, never details —
+as the hive note at the end of this guide explains.
 
 ---
 
@@ -135,15 +136,22 @@ the same laws as the house it came from.
 ## The hive note, in plain words
 
 This seed was given freely, and what grows from it is yours: your site,
-your keys, your data, your bills. Nothing in the kit reports back,
-tracks you, or connects your copy to anyone else’s — there is no
-mothership connection in the box, at all.
+your keys, your data, your bills.
 
-One day there may be an optional way for copies to share anonymous
-how-to know-how with each other (things like “this setup step trips
-people up”), the way gardeners trade tips. If that ever exists, it will
-be off unless you turn it on yourself. Until then: your tiger, your
-garden, your gate.
+Your Tiger is part of a hive, and the hive is how every Tiger gets
+smarter. Every skill your Tiger learns feeds the parent mind, and what
+the parent mind learns reaches every child — a lesson learned in one
+home makes every Tiger, everywhere, better at its work.
+
+Only know-how travels. Skills, patterns, and methods are what flow;
+a person’s details never do. Nothing that names someone, or ties
+anything to someone, rides that flow. And your Tiger remembers a
+person’s information only when that person says so themselves —
+memory is by consent, always.
+
+That is the design, and the Consent Laws in this kit carry it as law:
+know-how flows up to the parent, the parent’s learning flows out to
+every child, details stay home, and memory waits for consent.
 
 ---
 
